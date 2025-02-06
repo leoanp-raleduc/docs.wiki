@@ -1,5 +1,3 @@
-# Documentação SGR
-
 ## Introdução
 
 ### Propósito
