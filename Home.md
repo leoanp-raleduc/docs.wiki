@@ -1,4 +1,4 @@
-#Documentação SGR
+# Documentação SGR
 
 ## Introdução
 
