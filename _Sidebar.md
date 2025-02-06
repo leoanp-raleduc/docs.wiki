@@ -17,7 +17,7 @@
    - [Hierarquia de Componentes](#hierarquia-de-componentes)
    - [Estilização](#estilizacao)
 
-4. [Backend (Django)](#backend-django)
+4. [Backend (Django)](https://github.com/leoanp-raleduc/docs/wiki/Backend-(Django)#backend-django)
    - [Visão Geral da Aplicação](#visao-geral-da-aplicacao)
    - [Funcionalidade Principal](#funcionalidade-principal)
    - [Integração com API Udemy](#integracao-com-api-udemy)
