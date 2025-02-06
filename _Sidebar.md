@@ -10,14 +10,14 @@
    - [Configuração](#configuracao)
    - [Executando a Aplicação](#executando-a-aplicacao)
 
-3. [Frontend (Angular)](#frontend-angular)
+3. [Frontend (Angular)](https://github.com/leoanp-raleduc/docs/wiki/Frontend-(Angular))
    - [Visão Geral da Aplicação](#visao-geral-da-aplicacao-1)
    - [Funcionalidades Principais](#funcionalidades-principais)
    - [Roteamento](#roteamento)
    - [Hierarquia de Componentes](#hierarquia-de-componentes)
    - [Estilização](#estilizacao)
 
-4. [Backend (Django)](https://github.com/leoanp-raleduc/docs/wiki/Backend-(Django)#backend-django)
+4. [Backend (Django)](https://github.com/leoanp-raleduc/docs/wiki/Backend-(Django))
    - [Visão Geral da Aplicação](#visao-geral-da-aplicacao)
    - [Funcionalidade Principal](#funcionalidade-principal)
    - [Integração com API Udemy](#integracao-com-api-udemy)
