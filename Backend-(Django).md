@@ -1,5 +1,3 @@
-## Backend (Django)
-
 ### Visão Geral da Aplicação
 
 O backend desta aplicação é construído usando Django, um framework web de alto nível em Python que incentiva o desenvolvimento rápido e um design limpo e pragmático. Ele lida com toda a lógica do lado do servidor, incluindo integrações de API, processamento de dados e geração de PDF, garantindo uma operação de backend perfeita para a aplicação.
