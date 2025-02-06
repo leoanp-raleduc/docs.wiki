@@ -1,0 +1,43 @@
+1. [Introdução](#introducao)
+   - [Propósito](#proposito)
+   - [Visão Geral das Funcionalidades](#visao-geral-das-funcionalidades)
+   - [Tecnologias Utilizadas](#tecnologias-utilizadas)
+   - [Estrutura do Projeto](#estrutura-do-projeto)
+
+2. [Começando](#comecando)
+   - [Pré-requisitos](#pre-requisitos)
+   - [Instalação](#instalacao)
+   - [Configuração](#configuracao)
+   - [Executando a Aplicação](#executando-a-aplicacao)
+
+3. [Frontend (Angular)](#frontend-angular)
+   - [Visão Geral da Aplicação](#visao-geral-da-aplicacao-1)
+   - [Funcionalidades Principais](#funcionalidades-principais)
+   - [Roteamento](#roteamento)
+   - [Hierarquia de Componentes](#hierarquia-de-componentes)
+   - [Estilização](#estilizacao)
+
+4. [Backend (Django)](#backend-django)
+   - [Visão Geral da Aplicação](#visao-geral-da-aplicacao)
+   - [Funcionalidade Principal](#funcionalidade-principal)
+   - [Integração com API Udemy](#integracao-com-api-udemy)
+   - [Geração de PDF](#geracao-de-pdf)
+   - [Relatórios](#relatorios)
+   - [Modelos de Dados](#modelos-de-dados)
+   - [Endpoints de API](#endpoints-de-api)
+
+5. [Implantação](#implantacao)
+   - [Configuração do Docker](#configuracao-do-docker)
+   - [Variáveis de Ambiente](#variaveis-de-ambiente)
+   - [Considerações para Produção](#consideracoes-para-producao)
+   - [Pipeline CI/CD](#pipeline-cicd)
+
+6. [Testes](#testes)
+   - [Testes Unitários](#testes-unitarios)
+   - [Testes de Integração](#testes-de-integracao)
+
+7. [Contribuindo](#contribuindo)
+   - [Código de Conduta](#codigo-de-conduta)
+   - [Diretrizes de Contribuição](#diretrizes-de-contribuicao)
+
+8. [Licença](#licenca)
