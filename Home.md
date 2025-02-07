@@ -28,7 +28,7 @@ A aplicação é estruturada para permitir fácil manutenção e escalabilidade,
 
 ---
 
-## Começando
+## 
 
 Esta seção irá guiá-lo através do processo de configuração da aplicação localmente para fins de desenvolvimento e teste.
 
