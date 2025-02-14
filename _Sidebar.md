@@ -17,6 +17,17 @@
    - [Hierarquia de Componentes](#hierarquia-de-componentes)
    - [Estilização](#estilizacao)
 
+   - [Módulos Core](#estilizacao)
+   > - [Auth](#estilizacao)
+   > - [Course](#estilizacao)
+   > - [Udemy](#estilizacao)
+
+   - [Módulos da Aplicação](#estilizacao)
+   > - [Admin](#estilizacao)
+   > - [Landing](#estilizacao)
+   > - [Pages](#estilizacao)
+
+
 4. [Backend (Django)](https://github.com/leoanp-raleduc/docs/wiki/Backend-(Django))
    - [Visão Geral da Aplicação](#visao-geral-da-aplicacao)
    - [Funcionalidade Principal](#funcionalidade-principal)
