@@ -1,8 +1,8 @@
 1. [Introdução](https://github.com/leoanp-raleduc/docs/wiki#introdu%C3%A7%C3%A3o)
    - [Propósito](#proposito)
-   > - [Visão Geral das Funcionalidades](#visao-geral-das-funcionalidades)
-   - [Tecnologias Utilizadas](#tecnologias-utilizadas)
-   - [Estrutura do Projeto](#estrutura-do-projeto)
+   - [Visão Geral das Funcionalidades](https://github.com/leoanp-raleduc/docs/wiki#visao-geral-das-funcionalidades)
+   - [Tecnologias Utilizadas](https://github.com/leoanp-raleduc/docs/wiki#tecnologias-utilizadas)
+   - [Estrutura do Projeto](https://github.com/leoanp-raleduc/docs/wiki#estrutura-do-projeto)
 
 2. [Começando](#comecando)
    - [Pré-requisitos](#pre-requisitos)
