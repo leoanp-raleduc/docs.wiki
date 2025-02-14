@@ -4,11 +4,11 @@
    - [Tecnologias Utilizadas](https://github.com/leoanp-raleduc/docs/wiki#tecnologias-utilizadas)
    - [Estrutura do Projeto](https://github.com/leoanp-raleduc/docs/wiki#estrutura-do-projeto)
 
-2. [Começando](#comecando)
-   - [Pré-requisitos](#pre-requisitos)
-   - [Instalação](#instalacao)
-   - [Configuração](#configuracao)
-   - [Executando a Aplicação](#executando-a-aplicacao)
+2. [Setup](https://github.com/leoanp-raleduc/docs/wiki#Setup)
+   - [Pré-requisitos](https://github.com/leoanp-raleduc/docs/wiki#pre-requisitos)
+   - [Instalação](https://github.com/leoanp-raleduc/docs/wiki#instalacao)
+   - [Configuração](https://github.com/leoanp-raleduc/docs/wiki#configuracao)
+   - [Executando a Aplicação](https://github.com/leoanp-raleduc/docs/wiki#executando-a-aplicacao)
 
 3. [Frontend (Angular)](https://github.com/leoanp-raleduc/docs/wiki/Frontend-(Angular))
    - [Visão Geral da Aplicação](#visao-geral-da-aplicacao-1)
