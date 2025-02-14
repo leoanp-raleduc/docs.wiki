@@ -5,10 +5,10 @@
    - [Estrutura do Projeto](https://github.com/leoanp-raleduc/docs/wiki#estrutura-do-projeto)
 
 2. [Setup](https://github.com/leoanp-raleduc/docs/wiki#Setup)
-   - [Pré-requisitos](https://github.com/leoanp-raleduc/docs/wiki#pre-requisitos)
-   - [Instalação](https://github.com/leoanp-raleduc/docs/wiki#instalacao)
-   - [Configuração](https://github.com/leoanp-raleduc/docs/wiki#configuracao)
-   - [Executando a Aplicação](https://github.com/leoanp-raleduc/docs/wiki#executando-a-aplicacao)
+   - [Pré-requisitos](https://github.com/leoanp-raleduc/docs/wiki#pr%C3%A9-requisitos)
+   - [Instalação](https://github.com/leoanp-raleduc/docs/wiki#instala%C3%A7%C3%A3o)
+   - [Configuração](https://github.com/leoanp-raleduc/docs/wiki#configura%C3%A7%C3%A3o)
+   - [Executando a Aplicação](https://github.com/leoanp-raleduc/docs/wiki#executando-a-aplica%C3%A7%C3%A3o)
 
 3. [Frontend (Angular)](https://github.com/leoanp-raleduc/docs/wiki/Frontend-(Angular))
    - [Visão Geral da Aplicação](#visao-geral-da-aplicacao-1)
