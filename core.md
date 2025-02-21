@@ -1,38 +1,3 @@
-
-## Módulos da Aplicação
-
-O diretório `modules` contém os principais módulos de funcionalidade da aplicação, que representam diferentes seções do frontend. Esses módulos lidam com várias funcionalidades, incluindo administração, autenticação, páginas de aterrissagem e configurações do usuário.
-
-Abaixo está uma visão geral de cada módulo e seus principais componentes.
-
----
-
-### Módulo Admin
-O módulo `admin` é responsável por gerenciar tarefas administrativas dentro da aplicação. Inclui submódulos para configurar contas, gerenciar usuários e outras funções administrativas.
-
-#### **Configuração de Conta**
-- **Propósito:** Gerencia as configurações da conta.
-- **Arquivos:**
-  - `account-config.component.html`: Define a estrutura HTML.
-  - `account-config.component.ts`: Implementa a lógica para configuração de conta.
-  - `account-config.routes.ts`: Gerencia a navegação e roteamento para este componente.
-
-#### **Exemplo**
-- **Propósito:** Um componente de exemplo para funcionalidades administrativas.
-- **Arquivos:**
-  - `example.component.html`
-  - `example.component.ts`
-  - `example.routes.ts`
-
-#### **Gestão**
-- **Propósito:** Gerencia configurações administrativas e permissões de usuários.
-- **Arquivos:**
-  - `management.component.html`
-  - `management.component.ts`
-  - `management.routes.ts`
-
----
-
 ### Módulo Auth
 O módulo `auth` é responsável pela autenticação, incluindo login, registro e gerenciamento de senhas.
 
