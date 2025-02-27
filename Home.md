@@ -1,136 +1,51 @@
-# Documentação SGR
+# Documentação do SGR
 
-## Introdução
+![Imagem do SGR](https://github.com/user-attachments/assets/ae1e38b7-b77c-4356-a339-7f5df998a2cf)
 
-### Propósito
-O propósito desta aplicação web fullstack é fornecer uma plataforma para gerenciamento de certificados de conclusão de curso para clientes que concluíram cursos na Udemy. A aplicação serve tanto uma parte voltada para o cliente, para gerar e baixar seus certificados, quanto uma parte interna para análises de negócios e tomadas de decisão.
+Bem-vindo à documentação de desenvolvimento do SGR, o sistema que automatiza a geração de certificados para cursos da Udemy e fornece análises detalhadas do uso da plataforma. Este repositório foi criado para garantir que o desenvolvimento e a manutenção do sistema continuem de forma clara e organizada.
 
-### Visão Geral das Funcionalidades
-- **Geração de Certificados:** Gerar automaticamente certificados em PDF para cursos concluídos usando dados da API Udemy.
-- **Sincronização de Dados de Curso:** Sincronizar regularmente dados de curso e métricas de conclusão da Udemy.
-- **Análise de Negócios:** Utilizar dados de curso e usuário para gerar relatórios e visualizações que auxiliem em decisões estratégicas de negócios.
-- **Gerenciamento de Usuários:** Autenticação segura e gerenciamento de usuários para clientes e funcionários internos.
-- **Design Responsivo:** Interface frontend moderna e responsiva construída usando Angular e o tema Fuse.
+## Sobre o Projeto
 
-### Tecnologias Utilizadas
-- **Backend:** Django
-- **Frontend:** Angular com tema Fuse
-- **Banco de Dados:** PostgreSQL
-- **Integração de API:** API Udemy
+O SGR integra um backend em Django e um frontend em Angular, utilizando Docker para a implantação e PostgreSQL como banco de dados. Ele sincroniza dados diretamente da API da Udemy para gerar certificados em PDF, gerar relatórios e fornecer insights para decisões estratégicas.
+
+**Visão Geral das Funcionalidades:**  
+- **Geração de Certificados:** Cria automaticamente certificados em PDF para os cursos concluídos, utilizando os dados da API da Udemy.  
+- **Sincronização de Dados de Curso:** Atualiza periodicamente as informações e métricas dos cursos oferecidos pela Udemy.  
+- **Análise de Negócios:** Utiliza os dados de cursos e usuários para gerar relatórios e visualizações que auxiliem nas decisões estratégicas.  
+- **Gerenciamento de Usuários:** Oferece autenticação segura e gerenciamento dos usuários, tanto para clientes quanto para a equipe interna.  
+- **Design Responsivo:** Desenvolvida com Angular e o tema Fuse, a interface proporciona uma experiência moderna e adaptável a diferentes dispositivos.
+
+**Tecnologias Utilizadas:**  
+- **Backend:** Django  
+- **Frontend:** Angular (com o tema Fuse)  
+- **Banco de Dados:** PostgreSQL  
+- **Integração de API:** API Udemy  
 - **Implantação:** Docker
 
-### Estrutura do Projeto
-O projeto é organizado em duas partes principais:
-- **Backend (Django):** Trata da lógica central da aplicação, endpoints da API, processamento de dados e integrações.
-- **Frontend (Angular):** Fornece a interface do usuário, construída usando o tema Fuse para uma aparência moderna.
+**Estrutura do Projeto:**  
+O SGR está dividido em duas partes principais:  
+- **Backend (Django):** Responsável pela lógica central, processamento de dados, endpoints da API e integrações.  
+- **Frontend (Angular):** Responsável pela interface do usuário, garantindo uma experiência moderna e responsiva.  
 
-A aplicação é estruturada para permitir fácil manutenção e escalabilidade, garantindo que futuros desenvolvedores possam navegar e entender rapidamente seus componentes.
+Esta separação facilita a manutenção e a evolução do sistema, permitindo que futuros desenvolvedores compreendam rapidamente seus componentes.
 
----
+## Navegação na Documentação
 
-## Setup
+Esta documentação foi estruturada para orientar o desenvolvimento contínuo do SGR. Utilize a barra lateral para acessar os detalhes de cada parte:
 
-Esta seção irá guiá-lo através do processo de configuração da aplicação localmente para fins de desenvolvimento e teste.
+- **Setup**: Contém as instruções necessárias para configurar o ambiente de desenvolvimento, incluindo pré-requisitos, instalação, configuração e execução da aplicação.  
+  [Veja o Setup](https://github.com/leoanp-raleduc/docs/wiki#Setup)
 
-### Pré-requisitos
+- **Frontend (Angular)**: Detalha a camada de apresentação do sistema, abordando a visão geral da aplicação, as funcionalidades principais, o roteamento, a hierarquia de componentes e os módulos específicos.  
+  [Explore o Frontend](https://github.com/leoanp-raleduc/docs/wiki/Frontend-(Angular))
 
-Antes de começar, certifique-se de ter o seguinte software instalado em sua máquina:
+- **Backend (Django)**: Descreve a lógica de negócios, a integração com a API da Udemy, a geração de PDFs, os relatórios, os modelos de dados e os endpoints da API.  
+  [Confira o Backend](https://github.com/leoanp-raleduc/docs/wiki/Backend-(Django))
 
-- **Python 3.8+**: Necessário para executar o backend Django.
-- **Node.js 14+**: Necessário para o desenvolvimento Angular.
-- **npm 6+**: Usado para gerenciar pacotes JavaScript.
-- **Docker**: Para conteinerização e implantação.
-- **Git**: Sistema de controle de versão para clonar o repositório.
+- **Implantação**: Explica as configurações necessárias para colocar o SGR em produção, como a configuração do Docker, variáveis de ambiente, considerações para produção e o pipeline CI/CD.  
+  [Saiba sobre Implantação](https://github.com/leoanp-raleduc/docs/wiki#implantacao)
 
-### Instalação
+- **Testes**: Descreve os testes unitários e de integração implementados para garantir a qualidade e estabilidade do sistema.  
+  [Veja os Testes](https://github.com/leoanp-raleduc/docs/wiki#testes)
 
-Siga estes passos para configurar a aplicação:
-
-1. **Clone o Repositório:**
-
-   ```bash
-   git clone https://github.com/your-repo/project.git
-   cd project
-   ```
-
-2. **Configuração do Backend (Django):**
-
-   - Crie e ative um ambiente virtual:
-
-     ```bash
-     python -m venv venv
-     source venv/bin/activate  # No Windows use `venv\Scripts\activate`
-     ```
-
-   - Instale as dependências do Python:
-
-     ```bash
-     pip install -r requirements.txt
-     ```
-
-   - Aplique as migrações do banco de dados:
-
-     ```bash
-     python manage.py migrate
-     ```
-
-   - Crie uma conta de superusuário para a interface de administração do Django:
-
-     ```bash
-     python manage.py createsuperuser
-     ```
-
-3. **Configuração do Frontend (Angular):**
-
-   - Navegue até o diretório Angular:
-
-     ```bash
-     cd angular
-     ```
-
-   - Instale as dependências do Node.js:
-
-     ```bash
-     npm install
-     ```
-
-4. **Configuração de Ambiente:**
-
-   - Copie a configuração de ambiente de exemplo e personalize-a:
-
-     ```bash
-     cp project/settings.example.py project/settings.py
-     ```
-
-   - Certifique-se de substituir os espaços reservados por valores reais (por exemplo, chaves de API, URL do banco de dados).
-
-### Configuração
-
-- **Variáveis de Ambiente:**
-  Defina as variáveis de ambiente necessárias conforme especificado em `project/settings.py` ou no arquivo `.env`.
-
-  - `DJANGO_SECRET_KEY`: Sua chave secreta do Django para a aplicação.
-  - `UDEMY_API_KEY`: Chave de API para acessar dados da Udemy.
-  - `DATABASE_URL`: URL do banco de dados de produção, se diferente do SQLite.
-
-### Executando a Aplicação
-
-1. **Inicie o Servidor Backend:**
-
-   Certifique-se de que seu ambiente virtual esteja ativado, então execute:
-
-   ```bash
-   python manage.py runserver
-   ```
-
-   O servidor de desenvolvimento Django começará em `http://127.0.0.1:8000/`.
-
-2. **Inicie o Servidor Frontend:**
-
-   Abra uma nova janela de terminal, navegue até o diretório Angular e execute:
-
-   ```bash
-   ng serve
-   ```
-
----
+Esta página serve como ponto de partida para compreender o SGR e como a documentação está organizada. Explore os tópicos disponíveis na barra lateral para obter detalhes específicos e aprofundados sobre cada área do projeto.
