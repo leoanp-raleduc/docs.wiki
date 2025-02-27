@@ -4,7 +4,7 @@
    - [Tecnologias Utilizadas](https://github.com/leoanp-raleduc/docs/wiki#tecnologias-utilizadas)
    - [Estrutura do Projeto](https://github.com/leoanp-raleduc/docs/wiki#estrutura-do-projeto)
 
-2. [Setup](https://github.com/leoanp-raleduc/docs/wiki#Setup)
+2. [Setup](https://github.com/leoanp-raleduc/docs/wiki/Setup#setup)
    - [Pré-requisitos](https://github.com/leoanp-raleduc/docs/wiki#pr%C3%A9-requisitos)
    - [Instalação](https://github.com/leoanp-raleduc/docs/wiki#instala%C3%A7%C3%A3o)
    - [Configuração](https://github.com/leoanp-raleduc/docs/wiki#configura%C3%A7%C3%A3o)
