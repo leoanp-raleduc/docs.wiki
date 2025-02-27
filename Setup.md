@@ -1,0 +1,106 @@
+## Setup
+
+Esta seção irá guiá-lo através do processo de configuração da aplicação localmente para fins de desenvolvimento e teste.
+
+### Pré-requisitos
+
+Antes de começar, certifique-se de ter o seguinte software instalado em sua máquina:
+
+- **Python 3.8+**: Necessário para executar o backend Django.
+- **Node.js 14+**: Necessário para o desenvolvimento Angular.
+- **npm 6+**: Usado para gerenciar pacotes JavaScript.
+- **Docker**: Para conteinerização e implantação.
+- **Git**: Sistema de controle de versão para clonar o repositório.
+
+### Instalação
+
+Siga estes passos para configurar a aplicação:
+
+1. **Clone o Repositório:**
+
+   ```bash
+   git clone https://github.com/your-repo/project.git
+   cd project
+   ```
+
+2. **Configuração do Backend (Django):**
+
+   - Crie e ative um ambiente virtual:
+
+     ```bash
+     python -m venv venv
+     source venv/bin/activate  # No Windows use `venv\Scripts\activate`
+     ```
+
+   - Instale as dependências do Python:
+
+     ```bash
+     pip install -r requirements.txt
+     ```
+
+   - Aplique as migrações do banco de dados:
+
+     ```bash
+     python manage.py migrate
+     ```
+
+   - Crie uma conta de superusuário para a interface de administração do Django:
+
+     ```bash
+     python manage.py createsuperuser
+     ```
+
+3. **Configuração do Frontend (Angular):**
+
+   - Navegue até o diretório Angular:
+
+     ```bash
+     cd angular
+     ```
+
+   - Instale as dependências do Node.js:
+
+     ```bash
+     npm install
+     ```
+
+4. **Configuração de Ambiente:**
+
+   - Copie a configuração de ambiente de exemplo e personalize-a:
+
+     ```bash
+     cp project/settings.example.py project/settings.py
+     ```
+
+   - Certifique-se de substituir os espaços reservados por valores reais (por exemplo, chaves de API, URL do banco de dados).
+
+### Configuração
+
+- **Variáveis de Ambiente:**
+  Defina as variáveis de ambiente necessárias conforme especificado em `project/settings.py` ou no arquivo `.env`.
+
+  - `DJANGO_SECRET_KEY`: Sua chave secreta do Django para a aplicação.
+  - `UDEMY_API_KEY`: Chave de API para acessar dados da Udemy.
+  - `DATABASE_URL`: URL do banco de dados de produção, se diferente do SQLite.
+
+### Executando a Aplicação
+
+1. **Inicie o Servidor Backend:**
+
+   Certifique-se de que seu ambiente virtual esteja ativado, então execute:
+
+   ```bash
+   python manage.py runserver
+   ```
+
+   O servidor de desenvolvimento Django começará em `http://127.0.0.1:8000/`.
+
+2. **Inicie o Servidor Frontend:**
+
+   Abra uma nova janela de terminal, navegue até o diretório Angular e execute:
+
+   ```bash
+   ng serve
+   ```
+
+---
