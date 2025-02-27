@@ -34,7 +34,7 @@ Esta separação facilita a manutenção e a evolução do sistema, permitindo q
 Esta documentação foi estruturada para orientar o desenvolvimento contínuo do SGR. Utilize a barra lateral para acessar os detalhes de cada parte:
 
 - **Setup**: Contém as instruções necessárias para configurar o ambiente de desenvolvimento, incluindo pré-requisitos, instalação, configuração e execução da aplicação.  
-  [Veja o Setup](https://github.com/leoanp-raleduc/docs/wiki#Setup)
+  [Veja o Setup](https://github.com/leoanp-raleduc/docs/wiki/Setup#setup)
 
 - **Frontend (Angular)**: Detalha a camada de apresentação do sistema, abordando a visão geral da aplicação, as funcionalidades principais, o roteamento, a hierarquia de componentes e os módulos específicos.  
   [Explore o Frontend](https://github.com/leoanp-raleduc/docs/wiki/Frontend-(Angular))
