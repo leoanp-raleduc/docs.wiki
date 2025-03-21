@@ -1,186 +1,144 @@
 ## Setup
 
-Esta seção irá guiá-lo através do processo de configuração da aplicação localmente para fins de desenvolvimento, teste e implantação.
 
----
+Esta seção irá guiá-lo através do processo de configuração da aplicação localmente para fins de desenvolvimento e teste.
 
-### 📦 Pré-requisitos
 
-Antes de começar, certifique-se de ter os seguintes softwares instalados em sua máquina:
+### Pré-requisitos
+
+
+Antes de começar, certifique-se de ter o seguinte software instalado em sua máquina:
+
 
 - **Python 3.8+**: Necessário para executar o backend Django.
 - **Node.js 14+**: Necessário para o desenvolvimento Angular.
 - **npm 6+**: Usado para gerenciar pacotes JavaScript.
-- **Docker + Docker Compose**: Para conteinerização e orquestração de ambientes.
-- **Git**: Para clonar o repositório.
-- **Firebase CLI**: Para implantar o frontend no Firebase Hosting.
+- **Docker**: Para conteinerização e implantação.
+- **Git**: Sistema de controle de versão para clonar o repositório.
 
-Instale o Firebase CLI globalmente:
 
-```bash
-npm install -g firebase-tools
-```
+### Instalação
 
 
-⸻
+Siga estes passos para configurar a aplicação:
 
-📁 Clonando o Repositório
 
-git clone https://github.com/your-repo/project.git
-cd project
+1. **Clone o Repositório:**
 
 
+   ```bash
+   git clone https://github.com/your-repo/project.git
+   cd project
+   ```
 
-⸻
 
-⚙️ Configuração do Ambiente
+2. **Configuração do Backend (Django):**
 
-Alguns arquivos de configuração não devem ser incluídos no repositório por questões de segurança. Siga os passos abaixo para configurar esses arquivos:
-	1.	Arquivo .env.dev (para desenvolvimento local):
-Crie um arquivo .env.dev na raiz do projeto com base no conteúdo abaixo:
 
-DEBUG=1
-SECRET_KEY=your-secret-key
-DJANGO_ALLOWED_HOSTS="*"
-SQL_ENGINE=django.db.backends.postgresql
-SQL_DATABASE=raleduc
-SQL_USER=raleduc
-SQL_PASSWORD=your-db-password
-SQL_HOST=raleduc-db
-SQL_PORT=5432
-DATABASE=postgres
+   - Crie e ative um ambiente virtual:
 
-ADMIN_USERNAME=admin
-ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=password
-ADMIN_CLIENT_ID=your-client-id
-ADMIN_CLIENT_SECRET=your-client-secret
-ADMIN_ACCOUNT_ID=your-account-id
-ADMIN_ACCOUNT_NAME=your-account-name
 
-POSTMARK_API_KEY=your-postmark-api-key
-FRONTEND_DOMAIN=http://localhost:4200
+     ```bash
+     python -m venv venv
+     source venv/bin/activate  # No Windows use `venv\Scripts\activate`
+     ```
 
-PYTHON_ENV=dev
-PORT=8000
-GS_BUCKET_NAME=sgr-storage
-USE_CLOUD_SQL_AUTH_PROXY=False
-GOOGLE_CLOUD_PROJECT=sistema-raleduc
-QUEUE_REGION=us-central1
-QUEUE_ID=udemy-update
-SERVICE_ACCOUNT_EMAIL=svc-app-dev@sistema-raleduc.iam.gserviceaccount.com
-BACKEND_DOMAIN=http://localhost:8000
 
-	Importante: Este arquivo não deve ser versionado. Adicione .env.dev ao .gitignore.
+   - Instale as dependências do Python:
 
-	2.	Arquivo creds.json (Service Account - Google Cloud):
-Solicite esse arquivo ao responsável pelo projeto ou gere via console do Google Cloud (IAM > Service Accounts > Keys). Salve como creds.json na raiz do projeto.
-Também adicione creds.json ao .gitignore.
 
-⸻
+     ```bash
+     pip install -r requirements.txt
+     ```
 
-🐍 Configuração do Backend (Django)
-	1.	Crie e ative o ambiente virtual:
 
-python -m venv venv
-source venv/bin/activate  # No Windows use `venv\Scripts\activate`
+   - Aplique as migrações do banco de dados:
 
 
-	2.	Instale as dependências:
+     ```bash
+     python manage.py migrate
+     ```
 
-pip install -r requirements.txt
 
+   - Crie uma conta de superusuário para a interface de administração do Django:
 
-	3.	Aplique as migrações do banco de dados:
 
-python manage.py migrate
+     ```bash
+     python manage.py createsuperuser
+     ```
 
 
-	4.	Um superusuário será criado automaticamente na primeira execução via script entrypoint.dev.sh (usando as variáveis do .env.dev).
+3. **Configuração do Frontend (Angular):**
 
-⸻
 
-🌐 Configuração do Frontend (Angular)
-	1.	Navegue até o diretório Angular:
+   - Navegue até o diretório Angular:
 
-cd angular
 
+     ```bash
+     cd angular
+     ```
 
-	2.	Instale as dependências:
 
-npm install
+   - Instale as dependências do Node.js:
 
 
-	3.	Configure o arquivo environment.ts em angular/src/environments/:
+     ```bash
+     npm install
+     ```
 
-export const environment = {
-  production: false,
-  apiUrl: 'http://localhost:8000', // ou use a URL da nuvem
-  recaptcha: {
-    siteKey: 'sua-site-key',
-  },
-};
 
-⚠️ Não versionar chaves sensíveis, como siteKey, em produção. Use variáveis de ambiente ou Firebase Config se necessário.
+4. **Configuração de Ambiente:**
 
-⸻
 
-🔄 Executando a Aplicação
+   - Copie a configuração de ambiente de exemplo e personalize-a:
 
-Backend (Django)
 
-source venv/bin/activate
-python manage.py runserver
+     ```bash
+     cp project/settings.example.py project/settings.py
+     ```
 
-A aplicação estará disponível em: http://localhost:8000
 
-Frontend (Angular)
+   - Certifique-se de substituir os espaços reservados por valores reais (por exemplo, chaves de API, URL do banco de dados).
 
-Em outro terminal:
 
-cd angular
-ng serve
+### Configuração
 
-A aplicação estará disponível em: http://localhost:4200
 
-⸻
+- **Variáveis de Ambiente:**
+  Defina as variáveis de ambiente necessárias conforme especificado em `project/settings.py` ou no arquivo `.env`.
 
-🚀 Deploy Frontend no Firebase
-	1.	Faça login:
 
-firebase login
+  - `DJANGO_SECRET_KEY`: Sua chave secreta do Django para a aplicação.
+  - `UDEMY_API_KEY`: Chave de API para acessar dados da Udemy.
+  - `DATABASE_URL`: URL do banco de dados de produção, se diferente do SQLite.
 
 
-	2.	Compile o projeto Angular:
+### Executando a Aplicação
 
-ng build
 
+1. **Inicie o Servidor Backend:**
 
-	3.	Inicialize o Firebase no projeto (se ainda não foi feito):
 
-firebase init
+   Certifique-se de que seu ambiente virtual esteja ativado, então execute:
 
-	•	Selecione Hosting
-	•	Use dist/angular como diretório de build
 
-	4.	Faça o deploy:
+   ```bash
+   python manage.py runserver
+   ```
 
-firebase deploy
 
+   O servidor de desenvolvimento Django começará em `http://127.0.0.1:8000/`.
 
 
-⸻
+2. **Inicie o Servidor Frontend:**
 
-🔐 Segurança e Boas Práticas
-	•	Nunca comite arquivos .env, creds.json ou outros que contenham senhas, tokens, chaves de API.
-	•	Use sempre um arquivo .gitignore adequado.
-	•	Para produção, armazene essas variáveis usando um gerenciador de segredos (ex: Google Secret Manager).
 
-⸻
+   Abra uma nova janela de terminal, navegue até o diretório Angular e execute:
 
-🐳 Docker (Opcional)
 
-Você pode usar Docker para rodar o projeto completo em containers. Um exemplo básico com docker-compose será incluído em breve.
+   ```bash
+   ng serve
+   ```
 
-⸻
 
+---
