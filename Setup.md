@@ -19,7 +19,7 @@ Instale o Firebase CLI globalmente:
 
 ```bash
 npm install -g firebase-tools
-
+```
 
 
 ⸻
