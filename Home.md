@@ -45,7 +45,5 @@ Esta documentação foi estruturada para orientar o desenvolvimento contínuo do
 - **Implantação**: Explica as configurações necessárias para colocar o SGR em produção, como a configuração do Docker, variáveis de ambiente, considerações para produção e o pipeline CI/CD.  
   [Saiba sobre Implantação](https://github.com/leoanp-raleduc/docs/wiki#implantacao)
 
-- **Testes**: Descreve os testes unitários e de integração implementados para garantir a qualidade e estabilidade do sistema.  
-  [Veja os Testes](https://github.com/leoanp-raleduc/docs/wiki#testes)
 
 Esta página serve como ponto de partida para compreender o SGR e como a documentação está organizada. Explore os tópicos disponíveis na barra lateral para obter detalhes específicos e aprofundados sobre cada área do projeto.
