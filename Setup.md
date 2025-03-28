@@ -1,3 +1,6 @@
+
+
+
 ## Setup
 
 Esta seção irá guiá-lo através do processo de configuração da aplicação localmente para fins de desenvolvimento e teste.
@@ -64,7 +67,6 @@ Siga estes passos para configurar a aplicação:
      npm install
      ```
 
-
 4. **Configuração de Ambiente:**
 
    - Configure os arquivos de ambiente:
@@ -95,6 +97,17 @@ Siga estes passos para configurar a aplicação:
   - `DJANGO_SECRET_KEY`: Sua chave secreta do Django para a aplicação.
   - `UDEMY_API_KEY`: Chave de API para acessar dados da Udemy.
   - `DATABASE_URL`: URL do banco de dados de produção, se diferente do SQLite.
+### Arquivos Privados
+
+Alguns arquivos essenciais para o funcionamento da aplicação não estão no repositório público, pois contêm informações sensíveis. Esses arquivos devem ser obtidos através de um repositório privado ou uma pasta segura no Google Drive. Abaixo estão os arquivos privados, sua função e onde devem ser colocados:
+
+- **.env.dev / .env**: Contém configurações do ambiente de desenvolvimento e produção, como credenciais do banco de dados e chaves de API. Deve ser colocado na raiz do projeto.
+- **creds.json**: Arquivo de credenciais do Google Cloud para autenticação do serviço. Deve ser armazenado na raiz do backend.
+- **entrypoint.dev.sh**: Script usado para inicializar o ambiente de desenvolvimento no Docker. Deve estar na raiz do backend.
+
+**Acesso aos Arquivos Privados:**
+
+Esses arquivos estão disponíveis em uma pasta privada do Google Drive. Para acessá-los, solicite permissão ao administrador do projeto. O link da pasta privada será compartilhado separadamente.
 
 ### Executando a Aplicação
 
