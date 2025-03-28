@@ -8,6 +8,7 @@
    - [Pré-requisitos](https://github.com/leoanp-raleduc/docs/wiki#pr%C3%A9-requisitos)
    - [Instalação](https://github.com/leoanp-raleduc/docs/wiki#instala%C3%A7%C3%A3o)
    - [Configuração](https://github.com/leoanp-raleduc/docs/wiki#configura%C3%A7%C3%A3o)
+   - [Arquivos Privados](https://github.com/leoanp-raleduc/docs/wiki/Setup#arquivos-privados)
    - [Executando a Aplicação](https://github.com/leoanp-raleduc/docs/wiki#executando-a-aplica%C3%A7%C3%A3o)
 
 3. [Frontend (Angular)](https://github.com/leoanp-raleduc/docs/wiki/Frontend-(Angular))
