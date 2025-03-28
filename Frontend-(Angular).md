@@ -18,26 +18,118 @@ Para uma explicação detalhada da estrutura de diretórios, consulte a document
 Abaixo está uma versão simplificada da estrutura de diretórios, enfatizando as partes relevantes para o nosso projeto:
 
 ```plaintext
-public
-src/
-@fuse/
-app/
-  core/
-  layout/
-  mock-api/
-  modules/
-    admin/
-    auth/
-    landing/
-  app.component.html
-  app.component.scss
-  app.component.ts
-  app.config.ts
-  app.resolvers.ts
-  app.routes.ts
-styles/
-index.html
-main.ts
+├── angular
+│   ├── dist
+│   ├── node_modules
+│   ├── src
+│   │   ├── app
+│   │   │   ├── app.component.html
+│   │   │   ├── app.component.scss
+│   │   │   ├── app.component.ts
+│   │   │   ├── app.config.ts
+│   │   │   ├── app.resolvers.ts
+│   │   │   ├── app.routes.ts
+│   │   │   ├── core
+│   │   │   │   ├── auth
+│   │   │   │   │   ├── auth.interceptor.ts
+│   │   │   │   │   ├── auth.provider.ts
+│   │   │   │   │   ├── auth.service.ts
+│   │   │   │   │   ├── auth.utils.ts
+│   │   │   │   │   └── guards
+│   │   │   │   │       ├── auth.guard.ts
+│   │   │   │   │       ├── noAuth.guard.ts
+│   │   │   │   │       └── staff.guard.ts
+│   │   │   │   ├── course
+│   │   │   │   │   ├── course.service.ts
+│   │   │   │   │   └── course.types.ts
+│   │   │   │   ├── icons
+│   │   │   │   ├── navigation
+│   │   │   │   ├── transloco
+│   │   │   │   ├── udemyApi
+│   │   │   │   │   ├── udemyApi.service.ts
+│   │   │   │   │   └── udemyApi.types.ts
+│   │   │   │   └── user
+│   │   │   │       ├── user.service.ts
+│   │   │   │       └── user.types.ts
+│   │   │   ├── layout
+│   │   │   │   ├── common
+│   │   │   │   │   ├── languages
+│   │   │   │   │   ├── messages
+│   │   │   │   │   ├── notifications
+│   │   │   │   │   ├── quick-chat
+│   │   │   │   │   ├── search
+│   │   │   │   │   ├── settings
+│   │   │   │   │   ├── shortcuts
+│   │   │   │   │   └── user
+│   │   │   │   ├── layout.component.html
+│   │   │   │   ├── layout.component.scss
+│   │   │   │   ├── layout.component.ts
+│   │   │   │   └── layouts
+│   │   │   │       ├── empty
+│   │   │   │       ├── horizontal
+│   │   │   │       └── vertical
+│   │   │   ├── mock-api
+│   │   │   └── modules
+│   │   │       ├── admin
+│   │   │       │   ├── account-config
+│   │   │       │   │   ├── account-config.component.html
+│   │   │       │   │   ├── account-config.component.ts
+│   │   │       │   │   └── account-config.routes.ts
+│   │   │       │   ├── example
+│   │   │       │   │   ├── example.component.html
+│   │   │       │   │   ├── example.component.ts
+│   │   │       │   │   └── example.routes.ts
+│   │   │       │   └── management
+│   │   │       │       ├── management.component.html
+│   │   │       │       ├── management.component.ts
+│   │   │       │       └── management.routes.ts
+│   │   │       ├── auth
+│   │   │       ├── landing
+│   │   │       │   ├── home
+│   │   │       │   │   ├── home.component.html
+│   │   │       │   │   ├── home.component.ts
+│   │   │       │   │   └── home.routes.ts
+│   │   │       │   └── setup
+│   │   │       │       ├── setup.component.html
+│   │   │       │       ├── setup.component.ts
+│   │   │       │       └── setup.routes.ts
+│   │   │       └── pages
+│   │   │           ├── dashboard
+│   │   │           │   ├── dashboard.component.css
+│   │   │           │   ├── dashboard.component.html
+│   │   │           │   ├── dashboard.component.ts
+│   │   │           │   └── dashboard.routes.ts
+│   │   │           └── settings
+│   │   │               ├── account
+│   │   │               │   ├── account.component.html
+│   │   │               │   └── account.component.ts
+│   │   │               ├── api
+│   │   │               │   ├── api.component.html
+│   │   │               │   └── api.component.ts
+│   │   │               ├── security
+│   │   │               │   ├── security.component.html
+│   │   │               │   └── security.component.ts
+│   │   │               ├── settings.component.html
+│   │   │               ├── settings.component.ts
+│   │   │               └── settings.routes.ts
+│   │   ├── assets
+│   │   ├── data
+│   │   ├── environments
+│   │   │   ├── environment.prod.ts
+│   │   │   └── environment.ts
+│   │   ├── favicon-16x16.png
+│   │   ├── favicon-32x32.png
+│   │   ├── index.html
+│   │   ├── main.ts
+│   │   ├── _redirects
+│   │   └── styles
+│   ├── tailwind.config.js
+│   ├── angular.json
+│   ├── Dockerfile
+│   └── firebase.json
+├── docker-compose.yml
+├── package.json
+├── package-lock.json
 ```
 
 #### Notas:
