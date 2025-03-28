@@ -1,67 +1,38 @@
-### Visão Geral da Aplicação
+# Visão Geral do Frontend
 
-O frontend desta aplicação é construído usando o **Fuse Angular Theme**, um template Angular abrangente e altamente personalizável. A documentação do Fuse pode ser encontrada em [Documentação Fuse](https://angular-material.fusetheme.com/docs/guides). Esta documentação serve como um excelente recurso para entender e utilizar os vários componentes e layouts fornecidos pelo tema.
+O frontend desta aplicação é baseado no **Fuse Angular Theme**, um template Angular abrangente e altamente personalizável. O Fuse fornece uma infraestrutura robusta para o desenvolvimento de aplicações, combinando **Angular**, **Angular Material** e **TailwindCSS** para criação de interfaces modernas e responsivas.
 
-O Fuse é projetado em torno do Angular, Angular Material e TailwindCSS. Ele fornece:
+Para uma visão detalhada dos recursos, layouts e componentes do Fuse, consulte a documentação oficial: [Documentação do Fuse](https://angular-material.fusetheme.com/docs/guides). 
 
-- **Angular** como o framework principal.
-- **Angular Material** para componentes de UI como botões, formulários e abas.
-- **TailwindCSS** para estilização baseada em utilitários e configurações de layout.
+Embora esta aplicação utilize o Fuse como base, algumas páginas e funcionalidades foram personalizadas para atender às necessidades específicas do projeto. Esta documentação se concentra nessas personalizações e na integração com o backend. Para informações sobre os elementos padrões do Fuse, recomenda-se a consulta direta à sua documentação oficial.
 
-Para mais detalhes sobre seus recursos, layouts e melhores práticas, consulte os [Guias do Fuse](https://angular-material.fusetheme.com/docs/guides).
+## Estrutura de Diretórios
 
-### Estrutura de Diretórios
-
-A estrutura de diretórios do Fuse pode parecer extensa e complexa inicialmente devido ao seu design multi-propósito e multi-layout.
-Para uma explicação detalhada da estrutura de diretórios, consulte a documentação oficial do Fuse: [Estrutura de Diretórios do Fuse](https://angular-material.fusetheme.com/docs/guides/development/directory-structure).
-
-Abaixo está uma versão simplificada da estrutura de diretórios, enfatizando as partes mais relevantes para o nosso projeto:
+A estrutura de diretórios do Fuse pode parecer extensa devido ao seu design modular e flexível. Abaixo, destacamos a organização geral do projeto, com ênfase nas partes mais relevantes:
 
 ```plaintext
 ├── angular
-│   ├── dist
-│   ├── node_modules
-│   └── src
-│       ├── app
-│       │   ├── core
-│       │   │   ├── auth
-│       │   │   │   └── guards
-│       │   │   ├── course
-│       │   │   ├── icons
-│       │   │   ├── navigation
-│       │   │   ├── transloco
-│       │   │   ├── udemyApi
-│       │   │   └── user
-│       │   ├── layout
-│       │   ├── mock-api
-│       │   └── modules
-│       │       ├── admin
-│       │       │   ├── account-config
-│       │       │   ├── example
-│       │       │   └── management
-│       │       ├── auth
-│       │       ├── landing
-│       │       │   ├── home
-│       │       │   └── setup
-│       │       └── pages
-│       │           ├── dashboard
-│       │           └── settings
-│       │               ├── account
-│       │               ├── api
-│       │               └── security
-│       ├── assets
-│       ├── data
-│       ├── environments
-│       └── @fuse
+│   ├── dist
+│   ├── node_modules
+│   └── src
+│       ├── app
+│       │   ├── core   # Módulos essenciais da aplicação
+│       │   ├── layout
+│       │   ├── mock-api
+│       │   └── modules   # Módulos específicos da aplicação
+│       ├── assets
+│       ├── data
+│       ├── environments
+│       └── @fuse
 ```
 
-#### Notas:
-1. **Fuse como um Tema Completo:**  
-   O Fuse inclui uma ampla gama de recursos e módulos, muitos dos quais podem não ser usados ativamente nesta aplicação. Embora isso possa parecer inicialmente avassalador, garante flexibilidade para expansões ou integrações futuras.
-   
-2. **Foco na Personalização:**  
-   Esta documentação cobrirá principalmente os aspectos que foram personalizados ou especificamente construídos para esta aplicação. Para todos os outros elementos, consulte a documentação do Fuse.
+## Como Navegar na Documentação
 
-3. **Curva de Aprendizado:**  
-   O Fuse é mais do que um simples template—é um guia estruturado para a construção de aplicações. Passar tempo entendendo a estrutura de diretórios e explorando recursos não utilizados será valioso para tirar o máximo proveito deste tema.
+Esta página oferece uma visão geral do frontend da aplicação, mas para uma compreensão mais detalhada das funcionalidades e implementações específicas, consulte as seções dedicadas:
+
+- **[Módulos Core](https://github.com/leoanp-raleduc/docs/wiki/core):** Explora os componentes essenciais da aplicação, como autenticação, serviços de usuário, navegação e integração de APIs. Aqui você encontra detalhes sobre arquivos como `auth.service.ts`, `user.service.ts` e `udemyApi.service.ts`.
+  
+- **[Módulos Específicos](https://github.com/leoanp-raleduc/docs/wiki/modules):** Documenta os módulos personalizados desenvolvidos para a aplicação, incluindo a interface administrativa, gestão de usuários e configurações. Explica a funcionalidade de arquivos como `dashboard.component.ts`, `settings.component.ts` e `account-config.component.ts`.
+
+Se precisar de ajuda com um componente específico, consulte essas páginas para uma análise mais detalhada de cada funcionalidade. A compreensão da estrutura do Fuse e das personalizações feitas facilitará a manutenção e expansão da aplicação.
 
