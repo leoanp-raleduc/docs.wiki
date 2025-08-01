@@ -18,7 +18,7 @@ project/
 ├── api_integration/   # Integrações com APIs externas e lógica de domínio
 ├── users/             # Gerenciamento de usuários internos
 ├── project/           # Configurações globais (ASGI, settings, urls)
-
+```
 
 ⸻
 
