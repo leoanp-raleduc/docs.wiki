@@ -1,124 +1,139 @@
+# Documentação do Frontend
 
-## Frontend (Angular)
+## Visão Geral
 
-Este projeto utiliza o [Fuse Angular Template](https://angular-material.fusetheme.com/) como base para o desenvolvimento do frontend. O Fuse oferece uma estrutura moderna, baseada em Angular, Angular Material e TailwindCSS, com suporte a layouts dinâmicos, componentes prontos e boas práticas de escalabilidade.
+O frontend desta aplicação é baseado no **Fuse Angular Theme**, um template altamente personalizável que combina **Angular**, **Angular Material** e **TailwindCSS** para criar interfaces modernas e responsivas.
 
-A aplicação foi desenvolvida com foco em modularidade e integração com backend Django. Embora mantenha grande parte da estrutura do Fuse, diversos módulos e componentes foram personalizados ou criados do zero para atender às necessidades do projeto.
+O Fuse possui uma documentação oficial abrangente, que cobre detalhes sobre seus componentes, layouts e convenções:
 
----
+**Documentação oficial:** [https://angular-material.fusetheme.com/docs/guides](https://angular-material.fusetheme.com/docs/guides)
 
-### Stack e Tecnologias
-
-- **Angular 17+**
-- **Angular Material**
-- **TailwindCSS**
-- **RxJS / Observables**
-- **Fuse Angular Template** (Licenciado)
-- **Docker** para ambiente local
+A documentação a seguir é focada apenas nas customizações, estruturas e integrações específicas do projeto. Para informações mais detalhadas sobre o funcionamento do Fuse, recomenda-se a consulta direta à documentação acima.
 
 ---
 
-### Organização do Projeto
+## Estrutura do Projeto
 
-A pasta principal do frontend está localizada em:
+O diretório principal do frontend é `angular/`, onde está localizada toda a base de código da aplicação Angular.
 
 ```plaintext
-/angular
-├── dist/               # Build de produção
+angular/
+├── dist/
 ├── node_modules/
 └── src/
-    ├── @fuse/          # Biblioteca Fuse (estilização, layouts, componentes base)
     ├── app/
-    │   ├── core/       # Serviços compartilhados, autenticação, usuários, API
-    │   ├── layout/     # Componentes de layout padrão (navbar, sidenav, footer)
-    │   ├── mock-api/   # Dados mockados para desenvolvimento
-    │   └── modules/    # Módulos funcionais da aplicação (admin, auth, landing etc.)
+    │   ├── core/        # Serviços, autenticação, integrações
+    │   ├── layout/      # Estrutura de layout base (barra lateral, cabeçalho, etc)
+    │   ├── modules/     # Módulos principais da aplicação
+    │   └── mock-api/    # Simulações de APIs (utilizado pelo Fuse)
     ├── assets/
-    ├── data/
     ├── environments/
-    └── index.html
+    └── @fuse/           # Componentes e temas fornecidos pelo Fuse
 ```
 
 ---
 
-### Estrutura Modular
+## Módulos da Aplicação
 
-O frontend é dividido em módulos independentes dentro de src/app/modules, cada um responsável por uma área específica da aplicação:
+A aplicação é dividida em módulos lógicos, localizados em `src/app/modules/`. Cada módulo representa uma área funcional da aplicação e possui seus próprios componentes e rotas.
 
-Módulo	Função Principal
-admin/	Gestão de usuários, contas e permissões
-auth/	Login, cadastro, redefinição de senha
-landing/	Páginas públicas como Home e Onboarding
-pages/	Dashboard, configurações e páginas logadas
+### Admin
 
-Estes módulos seguem o padrão Angular de lazy loading, com rotas definidas por contexto.
+Responsável por funcionalidades administrativas:
 
----
+* Gerenciamento de contas
+* Configurações administrativas
+* Permissões de usuários
 
-### Módulo Core
+### Auth
 
-O diretório core/ concentra os serviços e funcionalidades globais da aplicação:
-	•	auth/: Interceptores, guards, login/logout, token JWT
-	•	user/: Serviços e tipos relacionados ao usuário logado
-	•	course/: Lógica de cursos, integração com backend
-	•	udemy-api/: Serviço de integração com a API da Udemy
-	•	config/: Configurações gerais, helpers e tokens de ambiente
+Cuida de toda a autenticação do sistema:
 
-Todos os serviços são injetáveis via providedIn: 'root' e seguem arquitetura reativa usando BehaviorSubject e Observables.
+* Login, cadastro e logout
+* Recuperação de senha
+* Verificação de e-mail
+* Termos, políticas e sessão
 
----
+### Landing
 
-### Estilização
+Contém as páginas públicas:
 
-O projeto utiliza uma combinação de Angular Material (para componentes) e TailwindCSS (para utilitários e layout). Essa abordagem oferece flexibilidade e controle visual sem depender de estilos pesados ou complexos.
+* Página inicial
+* Tela de configuração inicial do sistema
 
-A estrutura visual e responsiva da aplicação é gerenciada pelo sistema de layout do Fuse.
+### Pages
 
----
+Módulo com páginas funcionais internas:
 
-### Autenticação e Rotas
-
-A aplicação implementa autenticação via JWT, armazenando os tokens em localStorage. As rotas protegidas são controladas por guards, como:
-	•	AuthGuard: Bloqueia acesso a usuários não logados
-	•	NoAuthGuard: Impede usuários logados de acessar rotas públicas
-	•	StaffGuard: Restringe rotas a usuários com papel administrativo
-
-Os arquivos de rotas estão nos próprios módulos (*.routes.ts).
+* Dashboard com métricas e informações do usuário
+* Configurações da conta, segurança e API
 
 ---
 
-### Desenvolvimento e Build
+## Módulos Centrais (`core/`)
 
-Para rodar o frontend localmente (via Docker Compose), não é necessário executar comandos manuais. O serviço raleduc-frontend já expõe a aplicação em http://localhost:4200.
+O diretório `core/` agrupa serviços reutilizáveis e lógica de negócio da aplicação. Aqui estão abstraídas funcionalidades essenciais que são compartilhadas entre diferentes módulos.
 
-Caso precise rodar fora do Docker:
+### Autenticação (`auth/`)
 
+* Gerencia a sessão do usuário
+* Contém guardas de rota e interceptadores
+
+### Cursos (`course/`)
+
+* Integração com backend e API da Udemy
+* Manipula informações sobre cursos e matrículas
+
+### Usuários (`user/`)
+
+* Busca e atualiza perfis de usuário
+* Gerencia permissões
+
+### UdemyAPI (`udemy-api/`)
+
+* Responsável por toda comunicação com a API da Udemy
+* Permite atualizar os dados sincronizados via `fetchUdemyApi()`
+* Disponibiliza o download dos relatórios por conta e período
+* Gerencia o upload e remoção de logotipo personalizado por conta
+* 
+
+Esses serviços estão organizados por domínio, cada um com seus modelos, tipos e chamadas de API.
+---
+
+## Desenvolvimento Local
+
+Para rodar o frontend localmente (via Docker Compose), não é necessário executar comandos manuais. O serviço `raleduc-frontend` é iniciado automaticamente e a aplicação fica acessível em:
+
+**[http://localhost:4200](http://localhost:4200)**
+
+Caso queira rodar fora do Docker (por exemplo, para debugging mais direto):
+
+```bash
 cd angular
 npm install
-npm start
-
-Para build de produção:
-
-npm run build
-
+ng serve
+```
 
 ---
 
-### Integração com Backend
+## Integração com Backend
 
-A comunicação com o backend Django é feita via HTTP usando HttpClient, com base na URL definida nos arquivos de ambiente:
-	•	src/environments/environment.ts (desenvolvimento)
-	•	src/environments/environment.prod.ts (produção)
+O frontend se comunica com a API do backend (rodando em Cloud Run ou localmente) por meio de serviços centralizados em `core/`, especialmente o módulo `auth/` para autenticação e `user/` para perfis e permissões.
 
-As chamadas de API são centralizadas em serviços dentro de core/.
+O token JWT é armazenado localmente e inserido automaticamente nos headers das requisições via `auth.interceptor.ts`.
+
+A URL base da API é definida nos arquivos de ambiente localizados em:
+
+```
+src/environments/
+```
 
 ---
 
-### Considerações Finais
-	•	O uso do Fuse facilita a prototipação e expansão da UI, mas o foco desta aplicação está nas funcionalidades personalizadas implementadas nos módulos.
-	•	O código é modular e segue boas práticas de separação de responsabilidades.
-	•	O estilo do código e convenções seguem majoritariamente o padrão do Fuse, com algumas adaptações feitas para atender requisitos específicos do projeto.
+## Observações Finais
 
-Para alterações estruturais ou entendimento mais profundo do Fuse, recomenda-se leitura direta da documentação oficial do Fuse.
+* A documentação do Fuse é a principal referência para entendimento do funcionamento geral da aplicação e de seus componentes visuais.
+* Esta documentação cobre apenas os aspectos personalizados da aplicação para auxiliar na manutenção e extensão do projeto.
+* Para o deploy em produção e integração com Firebase Hosting, consulte a seção "Deploy / Produção".
 
 ---
