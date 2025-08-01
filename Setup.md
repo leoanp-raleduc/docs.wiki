@@ -20,7 +20,7 @@ Siga os passos abaixo para configurar o ambiente local:
    git clone https://github.com/raleduc/sgr
    cd sgr
 
-	2.	Adicione os arquivos privados necessários:
+2. Adicione os arquivos privados necessários:
 Os seguintes arquivos são essenciais para a execução local e não estão versionados no repositório público. Eles devem ser obtidos via pasta privada do Google Drive ou fornecidos por um administrador do projeto.
 
 Arquivo	Localização	Descrição
@@ -29,7 +29,7 @@ creds.json	project/	Credenciais do Google Cloud para autenticação do Cloud SQL
 entrypoint.dev.sh	project/	Script usado no processo de inicialização do container em desenvolvimento.
 
 
-	3.	Inicie os containers:
+3.Inicie os containers:
 Com os arquivos corretamente posicionados, execute o seguinte comando:
 
 docker compose up -d
