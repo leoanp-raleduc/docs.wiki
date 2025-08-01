@@ -19,49 +19,58 @@ Siga os passos abaixo para configurar o ambiente local:
    ```bash
    git clone https://github.com/raleduc/sgr
    cd sgr
+````
 
-2. Adicione os arquivos privados necessários:
-Os seguintes arquivos são essenciais para a execução local e não estão versionados no repositório público. Eles devem ser obtidos via pasta privada do Google Drive ou fornecidos por um administrador do projeto.
+2. **Adicione os arquivos privados necessários:**
 
-Arquivo	Localização	Descrição
-.env.dev	project/	Variáveis de ambiente para o backend (Django).
-creds.json	project/	Credenciais do Google Cloud para autenticação do Cloud SQL Proxy.
-entrypoint.dev.sh	project/	Script usado no processo de inicialização do container em desenvolvimento.
+   Os seguintes arquivos são essenciais para a execução local e não estão versionados no repositório público. Eles devem ser obtidos via pasta privada do Google Drive ou fornecidos por um administrador do projeto.
 
+   | Arquivo             | Localização | Descrição                                                                  |
+   | ------------------- | ----------- | -------------------------------------------------------------------------- |
+   | `.env.dev`          | `project/`  | Variáveis de ambiente para o backend (Django).                             |
+   | `creds.json`        | `project/`  | Credenciais do Google Cloud para autenticação do Cloud SQL Proxy.          |
+   | `entrypoint.dev.sh` | `project/`  | Script usado no processo de inicialização do container em desenvolvimento. |
 
-3.Inicie os containers:
-Com os arquivos corretamente posicionados, execute o seguinte comando:
+3. **Inicie os containers:**
 
-docker compose up -d
+   Com os arquivos corretamente posicionados, execute o seguinte comando:
 
-Isso irá criar e iniciar os seguintes serviços:
-	•	raleduc-db: Banco de dados PostgreSQL.
-	•	raleduc-backend: Backend Django utilizando Gunicorn com suporte a ASGI.
-	•	raleduc-frontend: Frontend Angular, servido via ng serve com hot reload.
-	•	cloudsqlproxy: Proxy de conexão com o banco de dados do Google Cloud (opcional para produção).
+   ```bash
+   docker compose up -d
+   ```
 
-⸻
+   Isso irá criar e iniciar os seguintes serviços:
 
-Executando a Aplicação
+   * **raleduc-db**: Banco de dados PostgreSQL.
+   * **raleduc-backend**: Backend Django utilizando Gunicorn com suporte a ASGI.
+   * **raleduc-frontend**: Frontend Angular, servido via `ng serve` com hot reload.
+   * **cloudsqlproxy**: Proxy de conexão com o banco de dados do Google Cloud (opcional para produção).
+
+---
+
+### Executando a Aplicação
 
 Após a inicialização dos containers, os serviços estarão disponíveis nos seguintes endereços:
-	•	Frontend Angular: http://localhost:4200
-	•	Backend Django: http://localhost:8000
-	•	Admin Django: http://localhost:8000/admin
+
+* **Frontend Angular:** `http://localhost:4200`
+* **Backend Django:** `http://localhost:8000`
+* **Admin Django:** `http://localhost:8000/admin`
 
 Para acessar a interface administrativa, é necessário criar um superusuário:
 
+```bash
 docker exec -it raleduc-backend python manage.py createsuperuser
+```
 
+---
 
-⸻
+### Observações
 
-Observações
-	•	O container raleduc-frontend usa bind mount com o diretório angular/src, permitindo hot reload durante o desenvolvimento.
-	•	O backend Django está configurado com Gunicorn e Uvicorn Worker para compatibilidade com ASGI.
-	•	O banco de dados local é isolado por volume (postgres_data) e exposto na porta 2345 localmente.
-	•	O serviço cloudsqlproxy é necessário apenas para ambientes que exigem conexão com bancos gerenciados no Google Cloud. Para desenvolvimento local, o container raleduc-db é suficiente.
+* O container `raleduc-frontend` usa bind mount com o diretório `angular/src`, permitindo hot reload durante o desenvolvimento.
+* O backend Django está configurado com Gunicorn e Uvicorn Worker para compatibilidade com ASGI.
+* O banco de dados local é isolado por volume (`postgres_data`) e exposto na porta `2345` localmente.
+* O serviço `cloudsqlproxy` é necessário apenas para ambientes que exigem conexão com bancos gerenciados no Google Cloud. Para desenvolvimento local, o container `raleduc-db` é suficiente.
 
-⸻
+---
 
 Com esses passos, o ambiente de desenvolvimento estará funcional e pronto para uso.
