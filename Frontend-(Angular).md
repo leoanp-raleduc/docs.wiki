@@ -41,7 +41,7 @@ A pasta principal do frontend está localizada em:
 
 ---
 
-Estrutura Modular
+### Estrutura Modular
 
 O frontend é dividido em módulos independentes dentro de src/app/modules, cada um responsável por uma área específica da aplicação:
 
@@ -55,7 +55,7 @@ Estes módulos seguem o padrão Angular de lazy loading, com rotas definidas por
 
 ---
 
-Módulo Core
+### Módulo Core
 
 O diretório core/ concentra os serviços e funcionalidades globais da aplicação:
 	•	auth/: Interceptores, guards, login/logout, token JWT
@@ -68,7 +68,7 @@ Todos os serviços são injetáveis via providedIn: 'root' e seguem arquitetura 
 
 ---
 
-Estilização
+### Estilização
 
 O projeto utiliza uma combinação de Angular Material (para componentes) e TailwindCSS (para utilitários e layout). Essa abordagem oferece flexibilidade e controle visual sem depender de estilos pesados ou complexos.
 
@@ -76,7 +76,7 @@ A estrutura visual e responsiva da aplicação é gerenciada pelo sistema de lay
 
 ---
 
-Autenticação e Rotas
+### Autenticação e Rotas
 
 A aplicação implementa autenticação via JWT, armazenando os tokens em localStorage. As rotas protegidas são controladas por guards, como:
 	•	AuthGuard: Bloqueia acesso a usuários não logados
@@ -87,7 +87,7 @@ Os arquivos de rotas estão nos próprios módulos (*.routes.ts).
 
 ---
 
-Desenvolvimento e Build
+### Desenvolvimento e Build
 
 Para rodar o frontend localmente (via Docker Compose), não é necessário executar comandos manuais. O serviço raleduc-frontend já expõe a aplicação em http://localhost:4200.
 
@@ -104,7 +104,7 @@ npm run build
 
 ---
 
-Integração com Backend
+### Integração com Backend
 
 A comunicação com o backend Django é feita via HTTP usando HttpClient, com base na URL definida nos arquivos de ambiente:
 	•	src/environments/environment.ts (desenvolvimento)
@@ -114,7 +114,7 @@ As chamadas de API são centralizadas em serviços dentro de core/.
 
 ---
 
-Considerações Finais
+### Considerações Finais
 	•	O uso do Fuse facilita a prototipação e expansão da UI, mas o foco desta aplicação está nas funcionalidades personalizadas implementadas nos módulos.
 	•	O código é modular e segue boas práticas de separação de responsabilidades.
 	•	O estilo do código e convenções seguem majoritariamente o padrão do Fuse, com algumas adaptações feitas para atender requisitos específicos do projeto.
