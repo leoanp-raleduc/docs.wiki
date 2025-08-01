@@ -37,7 +37,7 @@ A pasta principal do frontend está localizada em:
     ├── data/
     ├── environments/
     └── index.html
-
+```
 
 ⸻
 
