@@ -97,6 +97,7 @@ O diretório `core/` agrupa serviços reutilizáveis e lógica de negócio da ap
 * Gerencia o upload e remoção de logotipo personalizado por conta
 
 Esses serviços estão organizados por domínio, cada um com seus modelos, tipos e chamadas de API.
+
 ---
 
 ## Desenvolvimento Local
