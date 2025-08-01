@@ -19,7 +19,7 @@ Siga os passos abaixo para configurar o ambiente local:
    ```bash
    git clone https://github.com/raleduc/sgr
    cd sgr
-````
+   ```
 
 2. **Adicione os arquivos privados necessários:**
 
