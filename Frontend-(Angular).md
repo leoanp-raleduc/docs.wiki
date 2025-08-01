@@ -95,7 +95,6 @@ O diretório `core/` agrupa serviços reutilizáveis e lógica de negócio da ap
 * Permite atualizar os dados sincronizados via `fetchUdemyApi()`
 * Disponibiliza o download dos relatórios por conta e período
 * Gerencia o upload e remoção de logotipo personalizado por conta
-* 
 
 Esses serviços estão organizados por domínio, cada um com seus modelos, tipos e chamadas de API.
 ---
