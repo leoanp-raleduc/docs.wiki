@@ -39,7 +39,7 @@ A pasta principal do frontend está localizada em:
     └── index.html
 ```
 
-⸻
+---
 
 Estrutura Modular
 
@@ -53,7 +53,7 @@ pages/	Dashboard, configurações e páginas logadas
 
 Estes módulos seguem o padrão Angular de lazy loading, com rotas definidas por contexto.
 
-⸻
+---
 
 Módulo Core
 
@@ -66,7 +66,7 @@ O diretório core/ concentra os serviços e funcionalidades globais da aplicaç�
 
 Todos os serviços são injetáveis via providedIn: 'root' e seguem arquitetura reativa usando BehaviorSubject e Observables.
 
-⸻
+---
 
 Estilização
 
@@ -74,7 +74,7 @@ O projeto utiliza uma combinação de Angular Material (para componentes) e Tail
 
 A estrutura visual e responsiva da aplicação é gerenciada pelo sistema de layout do Fuse.
 
-⸻
+---
 
 Autenticação e Rotas
 
@@ -85,7 +85,7 @@ A aplicação implementa autenticação via JWT, armazenando os tokens em localS
 
 Os arquivos de rotas estão nos próprios módulos (*.routes.ts).
 
-⸻
+---
 
 Desenvolvimento e Build
 
@@ -102,7 +102,7 @@ Para build de produção:
 npm run build
 
 
-⸻
+---
 
 Integração com Backend
 
@@ -112,7 +112,7 @@ A comunicação com o backend Django é feita via HTTP usando HttpClient, com ba
 
 As chamadas de API são centralizadas em serviços dentro de core/.
 
-⸻
+---
 
 Considerações Finais
 	•	O uso do Fuse facilita a prototipação e expansão da UI, mas o foco desta aplicação está nas funcionalidades personalizadas implementadas nos módulos.
