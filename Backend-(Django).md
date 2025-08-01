@@ -1,47 +1,133 @@
-### Visão Geral da Aplicação
 
-O backend desta aplicação é construído usando Django, um framework web de alto nível em Python que incentiva o desenvolvimento rápido e um design limpo e pragmático. Ele lida com toda a lógica do lado do servidor, incluindo integrações de API, processamento de dados e geração de PDF, garantindo uma operação de backend perfeita para a aplicação.
+# Documentação do Backend
 
-### Funcionalidade Principal
+## Visão Geral
 
-- **Integração com API Udemy:** O backend sincroniza dados de cursos da Udemy usando sua API, armazenando os dados no banco de dados local para uso na geração de certificados e relatórios.
-- **Geração de Certificados:** A aplicação gera certificados em PDF para usuários que concluíram cursos, utilizando o módulo `pdf_generator.py`.
-- **Relatórios de Dados:** Utiliza `report_generator.py` para criar relatórios abrangentes com base em atividades de usuários e dados de conclusão de cursos.
+Este backend é uma aplicação Django estruturada para centralizar integrações com a API da Udemy, expor endpoints para um frontend Angular, processar dados de usuários e cursos, além de gerar relatórios em PDF sob demanda.
 
-### Integração com API Udemy
+Ele está dividido em apps com responsabilidades bem definidas, com destaque para `api_integration` e `users`, que concentram a maior parte da lógica de negócio e integrações externas.
 
-A integração com a API Udemy é gerenciada principalmente dentro do aplicativo `api_integration`. Isso inclui:
-- **Scripts:** O módulo `scripts/udemy.py` gerencia a extração de dados da API Udemy.
-- **Modelos:** Definidos em `models/udemy_api.py`, representando a estrutura de dados para armazenamento de informações de cursos e atividades de usuários.
-- **Views:** Localizado em `views/udemy_api.py`, expondo endpoints para recuperação e processamento de dados da Udemy.
-
-### Geração de PDF
-
-A geração de certificados é gerenciada pelo módulo `pdf_generator.py`, que constrói e renderiza documentos PDF com base nos dados de usuários e no status de conclusão de cursos. Os PDFs são armazenados no diretório `media` e podem ser baixados pelos usuários através do frontend.
-
-### Relatórios
-
-Relatórios abrangentes de usuários e cursos são gerados usando `report_generator.py`, fornecendo insights sobre taxas de conclusão de cursos e métricas de engajamento de usuários. Os relatórios são acessíveis através da interface administrativa e podem ser usados para decisões estratégicas.
-
-### Modelos de Dados
-
-A aplicação inclui vários modelos-chave:
-- **Dados da API Udemy:** Definidos em `models/udemy_api.py`, modelando dados de conclusão de cursos e usuários.
-- **Atividade do Usuário:** Capturado em `models/user_activity.py`, acompanhando interações de usuários e progresso em cursos.
-- **Atividade de Curso do Usuário:** Detalhado em `models/user_course_activity.py`, mapeando o progresso dos usuários em diferentes cursos.
-
-### Endpoints de API
-
-Os endpoints de API são definidos em `urls.py` e implementados nos respectivos módulos de visualização:
-- **Endpoints de Dados Udemy:** Gerenciados por `views/udemy_api.py`, fornecendo acesso a dados de cursos e usuários.
-- **Endpoints de Atividade do Usuário:** Gerenciados por `views/user_activity.py` e `views/user_course_activity.py`, expondo dados relevantes às interações de usuários e atividades de cursos.
-- **Endpoints de Relatórios:** Incluídos em `views/reports.py`, permitindo que os usuários acessem relatórios gerados.
-
-### Componentes Adicionais
-
-- **Configuração do Admin:** Gerenciado por `admin.py` para administração de modelos de dados.
-- **Serializadores:** Localizados em `serializers/`, transformando tipos de dados complexos em JSON e vice-versa.
-- **Utilitários:** Funções e classes utilitárias são definidas em `utils/`, incluindo autenticação customizada e gerenciamento de tarefas em nuvem.
-- **Testes:** Casos de teste são implementados em `tests.py`, garantindo a robustez e confiabilidade da lógica do backend.
+A seguir está a estrutura da documentação separada por domínio funcional e localização no projeto.
 
 ---
+
+## Estrutura Geral
+
+```plaintext
+project/
+├── api_integration/   # Integrações com APIs externas e lógica de domínio
+├── users/             # Gerenciamento de usuários internos
+├── project/           # Configurações globais (ASGI, settings, urls)
+
+
+⸻
+
+1. API Integration
+
+Este é o núcleo da aplicação, responsável por:
+	•	Coleta de dados da Udemy via API
+	•	Armazenamento e atualização de dados em banco
+	•	Geração de relatórios PDF
+	•	Exposição de endpoints para o frontend
+	•	Tarefas agendadas e atualizações periódicas
+
+1.1. Udemy API
+
+Responsável por:
+	•	Requisições à API da Udemy
+	•	Armazenamento de cursos
+	•	Atualização de dados
+	•	Upload/download de logos personalizados
+
+Arquivos relevantes:
+	•	models/udemy_api.py
+	•	serializers/udemy_api.py
+	•	views/udemy_api.py
+	•	scripts/udemy.py
+
+1.2. Atividade de Usuário
+
+Consolida estatísticas de uso dos cursos:
+
+Responsável por:
+	•	Registro de acessos a cursos
+	•	Cálculo de progresso por usuário
+	•	Histórico de uso
+
+Arquivos relevantes:
+	•	models/user_activity.py
+	•	serializers/user_activity.py
+	•	views/user_activity.py
+
+1.3. Atividade por Curso
+
+Complementa os dados acima com uma granularidade por curso.
+
+Arquivos relevantes:
+	•	models/user_course_activity.py
+	•	serializers/user_course_activity.py
+	•	views/user_course_activity.py
+
+1.4. Geração de Relatórios
+
+Responsável pela criação de PDFs com base nas métricas consolidadas.
+
+Arquivos relevantes:
+	•	pdf_generator.py
+	•	views/reports.py
+
+1.5. Tarefas e Utilitários
+
+Inclui lógica assíncrona, agendamentos e autenticação customizada.
+
+Arquivos relevantes:
+	•	utils/cloud_tasks.py
+	•	utils/custom_authentication.py
+	•	scripts/udemy.py
+
+⸻
+
+2. Usuários
+
+App responsável por autenticação, criação e gerenciamento de usuários internos.
+
+Inclui:
+	•	Modelos customizados
+	•	Serializers e views
+	•	Permissões específicas
+
+Arquivos relevantes:
+	•	users/models.py
+	•	users/views.py
+	•	users/serializers.py
+
+⸻
+
+3. Configuração do Projeto
+
+Arquivos centrais do Django:
+
+project/project/
+├── settings.py
+├── urls.py
+├── asgi.py
+├── wsgi.py
+
+
+⸻
+
+Desenvolvimento Local
+
+Docker
+
+O projeto utiliza Docker para isolamento de serviços:
+	•	PostgreSQL: porta 2345
+	•	Backend (Gunicorn/Uvicorn): porta 8000
+	•	Cloud SQL Proxy: porta 5432 (localhost)
+
+Comando principal:
+
+docker compose up -d
+
+
+⸻
