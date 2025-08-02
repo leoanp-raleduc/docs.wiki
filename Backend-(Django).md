@@ -1,5 +1,3 @@
-# Documentação do Backend
-
 ## Visão Geral
 
 Este documento descreve os principais componentes do backend do projeto, com foco em como cada arquivo contribui para o funcionamento geral da integração com a API da Udemy e o gerenciamento de usuários e relatórios. A maior parte da lógica se encontra dentro do app `api_integration`, que é responsável pela comunicação com a Udemy, cálculos, atualizações de dados e geração de relatórios. O app `users` lida com a autenticação dos usuários.
