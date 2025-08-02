@@ -1,5 +1,3 @@
-## Setup
-
 Esta seção descreve o processo necessário para configurar e executar o ambiente de desenvolvimento local da aplicação. Toda a aplicação (frontend, backend e banco de dados) é containerizada usando Docker, o que simplifica o processo de inicialização, evitando instalações manuais de dependências.
 
 ### Pré-requisitos
