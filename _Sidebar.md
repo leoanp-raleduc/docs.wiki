@@ -1,5 +1,11 @@
 - [Home](Home)
 
+- [Setup](Setup)
+  - [Pré-requisitos](Setup#pr%C3%A9-requisitos)
+  - [Instalação](Setup#instala%C3%A7%C3%A3o)
+  - [Executando a Aplicação](Setup#executando-a-aplica%C3%A7%C3%A3o)
+  - [Observações](Setup#observa%C3%A7%C3%B5es)
+
 - [Backend (Django)](Backend-(Django))
   - [Visão Geral](Backend-(Django)#visão-geral)
   - [Estrutura Geral](Backend-(Django)#estrutura-geral)
@@ -27,9 +33,3 @@
   - [Frontend (Angular)](Infraestrutura-de-Produ%C3%A7%C3%A3o#frontend-angular)
   - [Integração Geral](Infraestrutura-de-Produ%C3%A7%C3%A3o#integra%C3%A7%C3%A3o)
   - [Atualização do ambiente de produção](Infraestrutura-de-Produ%C3%A7%C3%A3o#atualiza%C3%A7%C3%A3o-do-ambiente-de-produ%C3%A7%C3%A3o)
-
-- [Setup](Setup)
-  - [Pré-requisitos](Setup#pr%C3%A9-requisitos)
-  - [Instalação](Setup#instala%C3%A7%C3%A3o)
-  - [Executando a Aplicação](Setup#executando-a-aplica%C3%A7%C3%A3o)
-  - [Observações](Setup#observa%C3%A7%C3%B5es)
